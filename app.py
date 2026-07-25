@@ -35,8 +35,37 @@ def obtener_libro(id):
  
     return jsonify({"error": "Libro no encontrado"}), 404
 
-
+@app.post("/libros")
+def agregar_libro():
+    datos = request.get_json()
  
+    if not datos:
+        return jsonify({"error": "Debe enviar información en formato JSON"}), 400
+ 
+    if "titulo" not in datos or "autor" not in datos or "disponible" not in datos:
+        return jsonify({"error": "Los campos titulo, autor y disponible son obligatorios"}), 400
+ 
+    if datos["titulo"].strip() == "":
+        return jsonify({"error": "El título no puede estar vacío"}), 400
+ 
+    if datos["autor"].strip() == "":
+        return jsonify({"error": "El autor no puede estar vacío"}), 400
+ 
+    if type(datos["disponible"]) != bool:
+        return jsonify({"error": "El campo disponible debe ser verdadero o falso"}), 400
+ 
+    nuevo_id = max(libros.keys()) + 1
+ 
+    libros[nuevo_id] = {
+        "id": nuevo_id,
+        "titulo": datos["titulo"],
+        "autor": datos["autor"],
+        "disponible": datos["disponible"]
+    }
+ 
+    return jsonify(libros[nuevo_id]), 201
+
+
  
 if __name__ == "__main__":
     app.run(debug=True)
