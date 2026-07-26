@@ -84,6 +84,18 @@ def actualizar_disponibilidad(id):
  
     return jsonify(libro)
 
+@app.delete("/libros/<int:id>")
+def eliminar_libro(id):
+    libro = libros.get(id)
+ 
+    if not libro:
+        return jsonify({"error": "Libro no encontrado"}), 404
+ 
+    del libros[id]
+ 
+    return jsonify({"mensaje": "Libro eliminado correctamente"})
+
+
  
 if __name__ == "__main__":
     app.run(debug=True)
