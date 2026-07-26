@@ -65,6 +65,24 @@ def agregar_libro():
  
     return jsonify(libros[nuevo_id]), 201
 
+@app.put("/libros/<int:id>")
+def actualizar_disponibilidad(id):
+    libro = libros.get(id)
+ 
+    if not libro:
+        return jsonify({"error": "Libro no encontrado"}), 404
+ 
+    datos = request.get_json()
+ 
+    if not datos or "disponible" not in datos:
+        return jsonify({"error": "Debe enviar el campo disponible"}), 400
+ 
+    if type(datos["disponible"]) != bool:
+        return jsonify({"error": "El campo disponible debe ser verdadero o falso"}), 400
+ 
+    libro["disponible"] = datos["disponible"]
+ 
+    return jsonify(libro)
 
  
 if __name__ == "__main__":
